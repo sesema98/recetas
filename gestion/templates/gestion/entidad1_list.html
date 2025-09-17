@@ -1,0 +1,27 @@
+﻿{% extends "gestion/base.html" %}
+{% block contenido %}
+<h1>Entidad1</h1>
+<a class="btn btn-primary mb-3" href="{% url 'gestion:entidad1_create' %}">+ Nuevo</a>
+<form method="get" class="mb-3">
+  <input name="q" class="form-control" placeholder="Buscar..." value="{{ q }}">
+</form>
+<div class="row">
+  {% for obj in objetos %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>{{ obj.campo1 }}</h5>
+          <p>{{ obj.campo2 }} - {{ obj.campo3 }}</p>
+          <p><strong>Relacionado:</strong>
+            <a href="{% url 'gestion:entidad2_detail' obj.relacionado.pk %}">{{ obj.relacionado.nombre }}</a>
+          </p>
+          <a class="btn btn-sm btn-warning" href="{% url 'gestion:entidad1_update' obj.pk %}">Editar</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'gestion:entidad1_delete' obj.pk %}">Eliminar</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No hay registros.</p>
+  {% endfor %}
+</div>
+{% endblock %}

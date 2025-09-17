@@ -1,0 +1,14 @@
+﻿{% extends "gestion/base.html" %}
+{% block contenido %}
+<h1>{{ obj.nombre }}</h1>
+<p><strong>Dato extra:</strong> {{ obj.atributo_extra }}</p>
+<h3>Relacionados (Entidad1):</h3>
+<ul>
+  {% for rel in relacionados %}
+    <li>{{ rel.campo1 }} - {{ rel.campo2 }} - {{ rel.campo3 }}</li>
+  {% empty %}
+    <li>No hay relacionados.</li>
+  {% endfor %}
+</ul>
+<a class="btn btn-secondary" href="{% url 'gestion:entidad2_list' %}">Volver</a>
+{% endblock %}
